@@ -120,7 +120,7 @@ export const projects: Project[] = [
     problem:
       "Critical-infrastructure operators need to know how vulnerabilities chain together, not just where individual issues sit. Manual review doesn't scale to systems with hundreds of components.",
     approach:
-      "Fuse Attack Connection Graphs with Fault Trees, compile the result into PDDL, and let an AI planner reason about how risks propagate, with a human-in-the-loop process for CVE-based exploits. Separately, a network orchestration controller manages the full VM lifecycle (topology, networking, live access) for reproducible attack-defense scenarios. Worked with Prof. Indrajit Ray.",
+      "Fuse Attack Connection Graphs with Fault Trees, compile the result into PDDL, and let an AI planner reason about how risks propagate, with a human-in-the-loop process for CVE-based exploits. Separately, an AI-assisted network orchestration controller manages the full VM lifecycle (topology, networking, live access) for reproducible attack-defense scenarios. Worked with Prof. Indrajit Ray.",
     outcome:
       "Gives security teams a structured way to prioritise risks across system layers, and gives researchers a reproducible, on-demand platform instead of hand-built test environments.",
     stack: ["Python", "Flask", "VBoxManage", "paramiko", "NetworkX", "PDDL"],
