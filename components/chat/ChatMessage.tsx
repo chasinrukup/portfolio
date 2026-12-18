@@ -5,7 +5,9 @@ import type { UIMessage } from "ai";
 import { isAnchorId } from "@/lib/chat/anchors";
 import { scrollToSection } from "@/lib/chat/scroll";
 
-const ANCHOR_LINK_RE = /\[([^\]]+)\]\(#([a-zA-Z0-9-]+)\)/g;
+// Matches [Label](#id). Also tolerates the full-width brackets 【 】 that
+// gpt-oss models sometimes emit, e.g. 【Now](#now)】.
+const ANCHOR_LINK_RE = /【?[[【]([^\]】]+)[\]】]\(#([a-zA-Z0-9-]+)\)】?/g;
 
 function getMessageText(message: UIMessage): string {
   return message.parts

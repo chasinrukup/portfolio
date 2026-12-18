@@ -2,11 +2,12 @@ import { createGroq } from "@ai-sdk/groq";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { getSystemPrompt } from "@/lib/chat/knowledge";
 
-// Groq free tier. To swap models, change MODEL_ID. Solid options:
-//   "llama-3.3-70b-versatile"    (default — best quality, 128k ctx)
-//   "openai/gpt-oss-120b"         (newer, larger)
-//   "llama-3.1-8b-instant"        (faster, smaller — for high-traffic mode)
-const MODEL_ID = "llama-3.3-70b-versatile";
+// Groq free tier. To swap models, change MODEL_ID (check https://console.groq.com/docs/models —
+// Groq retires models; llama-3.3-70b-versatile was removed). Options:
+//   "openai/gpt-oss-120b"         (default — best quality, 128k ctx)
+//   "qwen/qwen3.8-27b"            (alternative, 128k ctx)
+//   "openai/gpt-oss-20b"          (faster, smaller — for high-traffic mode)
+const MODEL_ID = "openai/gpt-oss-120b";
 
 export const runtime = "nodejs";
 export const maxDuration = 30;
