@@ -21,10 +21,17 @@ export function ChatPanel({
   const { messages, sendMessage, status, error, stop } = useChat();
   const isBusy = status === "submitted" || status === "streaming";
 
-  // Auto-scroll to bottom on new content.
+  // Auto-scroll to bottom on new content, unless the user has scrolled up to read.
+  const stickToBottom = useRef(true);
+  const onScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    stickToBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+  };
   useEffect(() => {
-    if (!scrollRef.current) return;
-    scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    const el = scrollRef.current;
+    if (!el || !stickToBottom.current) return;
+    el.scrollTop = el.scrollHeight;
   }, [messages, status]);
 
   // Escape closes; focus input when opened.
@@ -44,6 +51,7 @@ export function ChatPanel({
   function submit(text: string) {
     const t = text.trim();
     if (!t || isBusy) return;
+    stickToBottom.current = true;
     sendMessage({ text: t });
     setInput("");
   }
@@ -87,6 +95,7 @@ export function ChatPanel({
             role="dialog"
             aria-modal="true"
             aria-label="Ask about Sachin"
+            data-lenis-prevent
             {...panelMotion}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-x-0 bottom-0 z-[70] mx-auto flex h-[85svh] max-h-[680px] w-full max-w-[440px] flex-col border border-ink-hairline bg-ink-elevated shadow-2xl sm:right-6 sm:bottom-24 sm:left-auto sm:mx-0 sm:h-[min(620px,75vh)]"
@@ -109,7 +118,11 @@ export function ChatPanel({
               </button>
             </header>
 
-            <div ref={scrollRef} className="flex-1 overflow-y-auto px-5 py-5">
+            <div
+              ref={scrollRef}
+              onScroll={onScroll}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5"
+            >
               {messages.length === 0 ? (
                 <div className="flex flex-col gap-5">
                   <p className="font-serif text-[15px] leading-relaxed text-paper-muted">
